@@ -61,7 +61,7 @@
 						<!-- Rank Badge -->
 						<span 
 							class="inline-flex items-center justify-center w-8 h-8 rounded-full font-bold text-sm flex-shrink-0"
-							style="background: {story.source.theme?.primaryColor ?? 'white'}; color: black"
+							style="background: {story.source.theme?.primaryColor ?? 'white'}; color: white"
 						>
 							{index + 1}
 						</span>
