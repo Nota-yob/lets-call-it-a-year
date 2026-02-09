@@ -1,4 +1,6 @@
 <script lang="ts">
+	import CardHeader from './CardHeader.svelte';
+
 	const { story } = $props<{
 		story: any;
 	}>();
@@ -31,19 +33,21 @@
 	const segments = $derived(getSegments(start, end));
 </script>
 
-<div class="flex h-screen w-screen items-center justify-center bg-black p-6 text-white">
-	<div class="flex w-full max-w-3xl flex-col items-center space-y-8 text-center">
-		<!-- Source -->
-		<div class="text-2xl opacity-90">
-			{story.source.name}
-		</div>
+<div class="flex h-screen w-screen flex-col bg-black p-6 text-white">
+	<!-- Fixed Header -->
+	<div class="flex items-center justify-center flex-shrink-0">
+		<CardHeader {story} />
+	</div>
 
-		<!-- Title before -->
-		{#if story.title?.before}
-			<h1 class="text-3xl font-semibold opacity-80 md:text-4xl">
-				{story.title.before}
-			</h1>
-		{/if}
+	<!-- Content -->
+	<div class="flex-1 flex items-center justify-center">
+		<div class="flex w-full max-w-3xl flex-col items-center space-y-8 text-center">
+			<!-- Title before -->
+			{#if story.title?.before}
+				<h1 class="text-3xl font-semibold opacity-80 md:text-4xl">
+					{story.title.before}
+				</h1>
+			{/if}
 
 		<!-- Timeline wrapper -->
 		<div class="relative mt-12 mb-3 w-full">
@@ -105,5 +109,6 @@
 				{story.title.after}
 			</h1>
 		{/if}
+		</div>
 	</div>
 </div>

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { fade, scale } from 'svelte/transition';
+	import CardHeader from './CardHeader.svelte';
 	const { story } = $props();
 </script>
 
@@ -40,23 +41,20 @@
 	}
 </style>
 
-<div class="flex h-screen w-screen items-center justify-center bg-black text-white p-6">
-	<div class="flex flex-col items-center text-center max-w-2xl">
-		{#if story.source.theme?.emoji}
-			<div class="mb-8 text-4xl md:text-5xl animate-bounce animate-in-1">
-				{story.source.theme.emoji}
-			</div>
-		{/if}
+<div class="flex h-screen w-screen flex-col bg-black text-white">
+	<!-- Fixed Header -->
+	<div class="flex items-center justify-center p-6 flex-shrink-0">
+		<CardHeader {story} />
+	</div>
 
-		<div class="mb-10 text-xl md:text-2xl font-medium opacity-80 tracking-wide uppercase animate-in-2">
-			{story.source.name}
-		</div>
-
-		{#if story.title.before}
-			<h1 class="mb-12 text-3xl md:text-5xl font-bold opacity-90 leading-tight animate-in-3">
-				{story.title.before}
-			</h1>
-		{/if}
+	<!-- Content -->
+	<div class="flex-1 flex items-center justify-center p-6">
+		<div class="flex flex-col items-center text-center max-w-2xl">
+			{#if story.title.before}
+				<h1 class="mb-12 text-3xl md:text-5xl font-bold opacity-90 leading-tight animate-in-3">
+					{story.title.before}
+				</h1>
+			{/if}
 
 		<!-- Main Item Container -->
 		<div class="relative mb-16 w-full flex flex-col items-center animate-in-4">
@@ -104,5 +102,6 @@
 				{story.title.after}
 			</h1>
 		{/if}
+		</div>
 	</div>
 </div>

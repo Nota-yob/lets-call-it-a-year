@@ -1,27 +1,23 @@
 <script lang="ts">
+	import CardHeader from './CardHeader.svelte';
 	const { story } = $props();
 </script>
 
-<div class="flex h-screen w-screen items-center justify-center bg-black p-6 text-white">
-	<div class="flex w-full max-w-5xl flex-col items-center gap-10 text-center">
-		<!-- Emoji -->
-		{#if story.source.theme?.emoji}
-			<div class="text-2xl">
-				{story.source.theme.emoji}
-			</div>
-		{/if}
+<div class="flex h-screen w-screen flex-col bg-black p-6 text-white">
+	<!-- Fixed Header -->
+	<div class="flex items-center justify-center flex-shrink-0">
+		<CardHeader {story} />
+	</div>
 
-		<!-- Source -->
-		<div class="text-2xl opacity-90">
-			{story.source.name}
-		</div>
-
-		<!-- Before title -->
-		{#if story.title?.before}
-			<h1 class="text-3xl font-semibold opacity-80 md:text-4xl">
-				{story.title.before}
-			</h1>
-		{/if}
+	<!-- Content -->
+	<div class="flex-1 flex items-center justify-center">
+		<div class="flex w-full max-w-5xl flex-col items-center gap-10 text-center">
+			<!-- Before title -->
+			{#if story.title?.before}
+				<h1 class="text-3xl font-semibold opacity-80 md:text-4xl">
+					{story.title.before}
+				</h1>
+			{/if}
 
 		<!-- Comparison columns -->
 		<div class="grid w-full grid-cols-2 gap-6 md:gap-12">
@@ -107,10 +103,11 @@
 		</div>
 
 		<!-- After title -->
-		{#if story.title?.after}
+		{#if story.title.after}
 			<h1 class="text-3xl font-semibold opacity-80 md:text-4xl">
 				{story.title.after}
 			</h1>
 		{/if}
+		</div>
 	</div>
 </div>
