@@ -1,52 +1,107 @@
 <script lang="ts">
+	import { fade, scale } from 'svelte/transition';
+	import CardHeader from './CardHeader.svelte';
 	const { story } = $props();
 </script>
 
-<div class="flex h-screen w-screen items-center justify-center bg-black text-white">
-	<div class="flex flex-col items-center text-center">
-		{#if story.source.theme?.emoji}
-			<div class="mb-6 text-2xl">
-				{story.source.theme.emoji}
+<style>
+	@keyframes slideUp {
+		from {
+			opacity: 0;
+			transform: translateY(30px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	.animate-in-1 {
+		animation: slideUp 0.6s ease-out 0.1s both;
+	}
+
+	.animate-in-2 {
+		animation: slideUp 0.6s ease-out 0.2s both;
+	}
+
+	.animate-in-3 {
+		animation: slideUp 0.6s ease-out 0.3s both;
+	}
+
+	.animate-in-4 {
+		animation: slideUp 0.6s ease-out 0.4s both;
+	}
+
+	.animate-in-5 {
+		animation: slideUp 0.6s ease-out 0.5s both;
+	}
+
+	.animate-in-6 {
+		animation: slideUp 0.6s ease-out 0.6s both;
+	}
+</style>
+
+<div class="flex h-screen w-screen flex-col bg-black text-white">
+	<!-- Fixed Header -->
+	<div class="flex items-center justify-center p-6 flex-shrink-0">
+		<CardHeader {story} />
+	</div>
+
+	<!-- Content -->
+	<div class="flex-1 flex items-center justify-center p-6">
+		<div class="flex flex-col items-center text-center max-w-2xl">
+			{#if story.title.before}
+				<h1 class="mb-12 text-3xl md:text-5xl font-bold opacity-90 leading-tight animate-in-3">
+					{story.title.before}
+				</h1>
+			{/if}
+
+		<!-- Main Item Container -->
+		<div class="relative mb-16 w-full flex flex-col items-center animate-in-4">
+			<div
+				class="text-7xl md:text-9xl font-extrabold tracking-tighter drop-shadow-2xl"
+				style="color: {story.source.theme?.primaryColor ?? 'white'}"
+			>
+				{story.data.item.value}
 			</div>
-		{/if}
-
-		<div class="mb-6 text-2xl">
-			{story.source.name}
+			
+			<!-- Decorative line under item -->
+			<div 
+				class="mt-6 h-1 w-24 md:w-32 rounded-full"
+				style="background: {story.source.theme?.primaryColor ?? 'white'}; opacity: 0.4"
+			></div>
 		</div>
 
-		{#if story.title.before}
-			<h1 class="text-3xl font-semibold opacity-80 md:text-4xl">
-				{story.title.before}
-			</h1>
-		{/if}
-
+		<!-- Amount Section -->
 		<div
-			class="mt-6 text-7xl font-extrabold tracking-tight md:text-9xl"
-			style="color: {story.source.theme?.primaryColor ?? 'white'}"
+			class="mb-16 flex flex-col items-center gap-3 px-6 py-8 rounded-xl backdrop-blur-sm animate-in-5"
+			style="background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.04) 100%); border: 1px solid rgba(255,255,255,0.1)"
 		>
-			{story.data.item.value}
-		</div>
-		<div
-			class="mt-6 text-4xl font-extrabold tracking-tight md:text-6xl"
-			style="color: {story.source.theme?.primaryColor ?? 'white'}"
-		>
-			{#if story.data.amount.type == 'duration'}
-				<span class="ml-2 text-3xl font-medium opacity-70 md:text-4xl"> for </span>
-			{/if}
+			<div class="flex items-baseline justify-center gap-2 flex-wrap">
+				{#if story.data.amount.type === 'duration'}
+					<span class="text-sm md:text-lg font-medium opacity-70"> for </span>
+				{/if}
 
-			{story.data.amount.value}
-
-			{#if story.data.amount.unit}
-				<span class="ml-2 text-3xl font-medium opacity-70 md:text-4xl">
-					{story.data.amount.unit}
+				<span
+					class="text-5xl md:text-7xl font-extrabold tracking-tight"
+					style="color: {story.source.theme?.primaryColor ?? 'white'}"
+				>
+					{story.data.amount.value}
 				</span>
-			{/if}
+
+				{#if story.data.amount.unit}
+					<span class="text-sm md:text-lg font-medium opacity-70">
+						{story.data.amount.unit}
+					</span>
+				{/if}
+			</div>
 		</div>
 
 		{#if story.title.after}
-			<h1 class="text-3xl font-semibold opacity-80 md:text-4xl">
+			<h1 class="text-2xl md:text-4xl font-semibold opacity-85 animate-in-6">
 				{story.title.after}
 			</h1>
 		{/if}
+		</div>
 	</div>
 </div>

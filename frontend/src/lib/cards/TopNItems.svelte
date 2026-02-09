@@ -1,55 +1,92 @@
 <script lang="ts">
+	import CardHeader from './CardHeader.svelte';
 	const { story } = $props();
-	$inspect(story).with(console.log);
 </script>
 
-<div class="flex h-screen w-screen items-center justify-center bg-black p-4 text-white">
-	<div class="flex w-full max-w-2xl flex-col items-center space-y-8 text-center">
-		<!-- Optional emoji -->
-		{#if story.source.theme?.emoji}
-			<div class="text-2xl">{story.source.theme.emoji}</div>
-		{/if}
+<style>
+	@keyframes slideUp {
+		from {
+			opacity: 0;
+			transform: translateY(30px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
 
-		<!-- Source name -->
-		<div class="text-2xl">{story.source.name}</div>
+	.animate-in-1 {
+		animation: slideUp 0.6s ease-out 0.1s both;
+	}
 
-		<!-- Story title before -->
-		{#if story.title.before}
-			<h1 class="text-3xl font-semibold opacity-80 md:text-4xl">{story.title.before}</h1>
-		{/if}
+	.animate-in-2 {
+		animation: slideUp 0.6s ease-out 0.2s both;
+	}
 
-		<!-- Top N items list -->
-		<div class="mt-6 w-full">
+	.animate-in-3 {
+		animation: slideUp 0.6s ease-out 0.3s both;
+	}
+
+	.animate-in-4 {
+		animation: slideUp 0.6s ease-out 0.4s both;
+	}
+
+	.animate-in-5 {
+		animation: slideUp 0.6s ease-out 0.5s both;
+	}
+
+	.animate-in-6 {
+		animation: slideUp 0.6s ease-out 0.6s both;
+	}
+</style>
+
+<div class="flex h-screen w-screen flex-col bg-black text-white">
+	<!-- Fixed Header -->
+	<div class="flex items-center justify-center p-6 flex-shrink-0">
+		<CardHeader {story} />
+	</div>
+
+	<!-- Content -->
+	<div class="flex-1 flex items-center justify-center p-6">
+		<div class="flex w-full max-w-2xl flex-col items-center gap-10 text-center">
+			<!-- Story title before -->
+			{#if story.title.before}
+				<h1 class="text-3xl font-bold opacity-90 md:text-5xl leading-tight animate-in-1">{story.title.before}</h1>
+			{/if}
+
+			<!-- Top N items list -->
+			<div class="w-full animate-in-2">
 			{#each story.data.items as item, index}
-				{console.log(item)}
-				<div class="flex items-center border-b border-white/20 py-4 last:border-b-0">
-					<!-- Rank + Label -->
-					<div class="flex items-center space-x-4">
-						<span class="text-xl font-bold opacity-80 md:text-2xl">{index + 1}.</span>
-						<span class="text-2xl font-semibold md:text-3xl">{item.label}</span>
-					</div>
+				<div class="flex items-center border-b border-white/20 py-4 last:border-b-0 gap-4 animate-in-{Math.min(index + 2, 6)}">
+						<!-- Rank Badge -->
+						<span 
+							class="inline-flex items-center justify-center w-8 h-8 rounded-full font-bold text-sm flex-shrink-0"
+							style="background: {story.source.theme?.primaryColor ?? 'white'}; color: white"
+						>
+							{index + 1}
+						</span>
 
-					<!-- Spacer pushes value to the right -->
-					<div class="flex-1"></div>
+					<!-- Label -->
+					<span class="text-2xl md:text-3xl font-semibold flex-1 text-left">{item.label}</span>
 
 					<!-- Value -->
 					<div
-						class="text-right text-3xl font-extrabold tracking-tight md:text-5xl"
+						class="text-right text-4xl md:text-6xl font-extrabold tracking-tight flex-shrink-0"
 						style="color: {story.source.theme?.primaryColor ?? 'white'}"
 					>
-						{item.value}
-
-						{#if item.unit}
-							<span class="ml-2 text-xl font-medium opacity-70 md:text-2xl">{item.unit}</span>
-						{/if}
+							{item.value}
+							{#if item.unit}
+								<span class="mt-4 text-lg md:text-2xl font-medium opacity-70 ml-2">{item.unit}</span>
+							{/if}
+						</div>
 					</div>
-				</div>
-			{/each}
-		</div>
+				{/each}
+			</div>
 
-		<!-- Story title after -->
-		{#if story.title.after}
-			<h1 class="text-3xl font-semibold opacity-80 md:text-4xl">{story.title.after}</h1>
-		{/if}
+			<!-- Story title after -->
+			{#if story.title.after}
+				<h1 class="text-2xl font-semibold opacity-85 md:text-4xl animate-in-6">{story.title.after}</h1>
+			{/if}
+		</div>
 	</div>
 </div>
