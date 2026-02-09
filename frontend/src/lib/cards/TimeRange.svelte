@@ -33,24 +33,62 @@
 	const segments = $derived(getSegments(start, end));
 </script>
 
-<div class="flex h-screen w-screen flex-col bg-black p-6 text-white">
+<style>
+	@keyframes slideUp {
+		from {
+			opacity: 0;
+			transform: translateY(30px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	@keyframes scaleReveal {
+		from {
+			transform: scaleX(0);
+			opacity: 0;
+		}
+		to {
+			transform: scaleX(1);
+			opacity: 1;
+		}
+	}
+
+	.animate-in-1 {
+		animation: slideUp 0.6s ease-out 0.1s both;
+	}
+
+	.animate-in-2 {
+		animation: slideUp 0.6s ease-out 0.2s both;
+	}
+
+	.animate-in-3 {
+		animation: slideUp 0.6s ease-out 0.3s both;
+	}
+</style>
+
+<div class="flex h-screen w-screen flex-col bg-black text-white">
 	<!-- Fixed Header -->
-	<div class="flex items-center justify-center flex-shrink-0">
+	<div class="flex items-center justify-center p-6 flex-shrink-0">
 		<CardHeader {story} />
 	</div>
 
 	<!-- Content -->
-	<div class="flex-1 flex items-center justify-center">
-		<div class="flex w-full max-w-3xl flex-col items-center space-y-8 text-center">
+	<div class="flex-1 flex items-center justify-center p-6">
+		<div class="flex w-full max-w-3xl flex-col items-center text-center gap-10">
 			<!-- Title before -->
 			{#if story.title?.before}
-				<h1 class="text-3xl font-semibold opacity-80 md:text-4xl">
+				<h1 class="text-3xl font-bold opacity-90 md:text-5xl leading-tight mb-10 animate-in-1">
 					{story.title.before}
 				</h1>
 			{/if}
 
-		<!-- Timeline wrapper -->
-		<div class="relative mt-12 mb-3 w-full">
+		<!-- Timeline section (compact spacing) -->
+		<div class="w-full animate-in-2">
+			<!-- Timeline wrapper -->
+			<div class="relative mb-3 w-full">
 			<!-- Timeline bar -->
 			<div class="relative h-10 w-full overflow-hidden rounded-full bg-white/20">
 				{#each segments as seg}
@@ -95,17 +133,18 @@
 		</div>
 
 		<!-- Hour ticks -->
-		<div class="text-s flex w-full justify-between opacity-50">
+		<div class="text-s flex w-full justify-between opacity-50 -mt-2">
 			<span>00</span>
 			<span>06</span>
 			<span>12</span>
 			<span>18</span>
 			<span>24</span>
 		</div>
+		</div>
 
 		<!-- Title after -->
 		{#if story.title?.after}
-			<h1 class="text-3xl font-semibold opacity-80 md:text-4xl">
+			<h1 class="text-2xl font-semibold opacity-85 md:text-4xl mt-10 animate-in-3">
 				{story.title.after}
 			</h1>
 		{/if}
