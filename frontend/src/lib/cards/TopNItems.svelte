@@ -1,7 +1,6 @@
 <script lang="ts">
 	import CardHeader from './CardHeader.svelte';
 	const { story } = $props();
-	$inspect(story).with(console.log);
 </script>
 
 <div class="flex h-screen w-screen flex-col bg-black text-white">
@@ -12,45 +11,45 @@
 
 	<!-- Content -->
 	<div class="flex-1 flex items-center justify-center p-6">
-		<div class="flex w-full max-w-2xl flex-col items-center space-y-8 text-center">
+		<div class="flex w-full max-w-2xl flex-col items-center gap-10 text-center">
 			<!-- Story title before -->
 			{#if story.title.before}
-				<h1 class="text-3xl font-semibold opacity-80 md:text-4xl">{story.title.before}</h1>
+				<h1 class="text-3xl font-bold opacity-90 md:text-5xl leading-tight">{story.title.before}</h1>
 			{/if}
 
-		<!-- Top N items list -->
-		<div class="mt-6 w-full">
-			{#each story.data.items as item, index}
-				{console.log(item)}
-				<div class="flex items-center border-b border-white/20 py-4 last:border-b-0">
-					<!-- Rank + Label -->
-					<div class="flex items-center space-x-4">
-						<span class="text-xl font-bold opacity-80 md:text-2xl">{index + 1}.</span>
-						<span class="text-2xl font-semibold md:text-3xl">{item.label}</span>
-					</div>
+			<!-- Top N items list -->
+			<div class="w-full">
+				{#each story.data.items as item, index}
+					<div class="flex items-center border-b border-white/20 py-4 last:border-b-0 gap-4">
+						<!-- Rank Badge -->
+						<span 
+							class="inline-flex items-center justify-center w-8 h-8 rounded-full font-bold text-sm flex-shrink-0"
+							style="background: {story.source.theme?.primaryColor ?? 'white'}; color: black"
+						>
+							{index + 1}
+						</span>
 
-					<!-- Spacer pushes value to the right -->
-					<div class="flex-1"></div>
+					<!-- Label -->
+					<span class="text-2xl md:text-3xl font-semibold flex-1 text-left">{item.label}</span>
 
 					<!-- Value -->
 					<div
-						class="text-right text-3xl font-extrabold tracking-tight md:text-5xl"
+						class="text-right text-4xl md:text-6xl font-extrabold tracking-tight flex-shrink-0"
 						style="color: {story.source.theme?.primaryColor ?? 'white'}"
 					>
-						{item.value}
-
-						{#if item.unit}
-							<span class="ml-2 text-xl font-medium opacity-70 md:text-2xl">{item.unit}</span>
-						{/if}
+							{item.value}
+							{#if item.unit}
+								<span class="mt-4 text-lg md:text-2xl font-medium opacity-70 ml-2">{item.unit}</span>
+							{/if}
+						</div>
 					</div>
-				</div>
-			{/each}
-		</div>
+				{/each}
+			</div>
 
-		<!-- Story title after -->
-		{#if story.title.after}
-			<h1 class="text-3xl font-semibold opacity-80 md:text-4xl">{story.title.after}</h1>
-		{/if}
+			<!-- Story title after -->
+			{#if story.title.after}
+				<h1 class="text-2xl font-semibold opacity-85 md:text-4xl">{story.title.after}</h1>
+			{/if}
 		</div>
 	</div>
 </div>
