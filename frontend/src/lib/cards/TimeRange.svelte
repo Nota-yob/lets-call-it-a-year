@@ -67,6 +67,11 @@
 	.animate-in-3 {
 		animation: slideUp 0.6s ease-out 0.3s both;
 	}
+
+	.animate-segment {
+		animation: scaleReveal 0.8s ease-out 0.4s both;
+		transform-origin: left;
+	}
 </style>
 
 <div class="flex h-screen w-screen flex-col bg-black text-white">
@@ -93,7 +98,7 @@
 			<div class="relative h-10 w-full overflow-hidden rounded-full bg-white/20">
 				{#each segments as seg}
 					<div
-						class="absolute h-full rounded-full"
+						class="absolute h-full rounded-full animate-segment"
 						style="
               left: {percent(seg.left)}%;
               width: {percent(seg.width)}%;
